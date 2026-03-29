@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muna-Fizia | بوابة منى-فيزيا للعلوم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* ================= الألوان الزاهية والمبهجة ================= */
+        :root {
+            --primary-blue: #00A8E8;   /* أزرق سماوي زاهي */
+            --primary-yellow: #FFCA3A; /* أصفر مشرق */
+            --primary-green: #8AC926;  /* أخضر حيوي */
+            --text-dark: #1F2041;
+            --white: #FFFFFF;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            color: var(--text-dark);
+            background-color: #F4F9F9; /* لون خلفية أساسي فاتح جداً */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ================= الخلفيات الديناميكية الفاتحة ================= */
+        #dynamic-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            z-index: -2;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        /* طبقة تظليل فاتحة ومبهجة (Frosted Glass) بدلاً من الرمادي الداكن */
+        #bg-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: rgba(255, 255, 255, 0.6); 
+            backdrop-filter: blur(5px); /* تمويه خفيف لإبراز الأزرار */
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+        }
+
+        /* ================= الترويسة (Header) ================= */
+        header {
+            background-image: url('WhatsApp Image 2026-03-27 at 17.56.29.jpeg');
+            background-size: cover;
+            background-position: center;
+            padding: 40px 20px;
+            text-align: center;
+            border-bottom: 6px solid var(--primary-yellow);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .header-box {
+            background: rgba(255, 255, 255, 0.95);
+            display: inline-block;
+            padding: 20px 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            border: 3px solid var(--primary-blue);
+        }
+
+        .header-box h1 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary-blue);
+            margin: 0 0 10px 0;
+            font-size: 2.8rem;
+            font-weight: 900;
+        }
+
+        .header-box h3 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary-green);
+            margin: 0;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        /* ================= الحاوية الرئيسية والتنقل ================= */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            flex-grow: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .view-section {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ================= النصوص والترحيب ================= */
+        .welcome-text {
+            text-align: center;
+            margin-bottom: 50px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,168,232,0.1);
+        }
+
+        .welcome-text h2 {
+            font-family: 'Cairo', sans-serif;
+            color: var(--primary-blue);
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .welcome-text p {
+            font-size: 1.3rem;
+            color: #444;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* التعديل الجديد: توسيط مثالي للعنوان دون انزياح */
+        .section-title {
+            font-family: 'Cairo', sans-serif;
+            font-size: 3rem;
+            text-align: center;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 0px rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.9);
+            display: block;
+            width: fit-content;
+            margin: 0 auto 30px auto; 
+            padding: 10px 40px;
+            border-radius: 15px;
+            border: 2px solid var(--primary-blue);
+        }
+
+        /* ================= الأزرار والبطاقات ================= */
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .grid-auto { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+
+        /* أزرار الصفحة الرئيسية (المواضيع) */
+        .main-btn {
+            border: none;
+            border-radius: 25px;
+            padding: 40px 20px;
+            font-size: 2.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 900;
+            color: var(--white);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px;
+        }
+
+        .main-btn:hover { transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.15); }
+        .btn-physics { background-color: var(--primary-blue); }
+        .btn-chemistry { background-color: var(--primary-yellow); color: var(--text-dark); }
+        .btn-biology { background-color: var(--primary-green); }
+
+        /* بطاقات الوحدات (المستوى الثاني) */
+        .unit-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: 3px solid transparent;
+            border-radius: 20px;
+            padding: 30px 20px;
+            font-size: 1.8rem;
+            font-family: 'Cairo', sans-serif;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .unit-card:hover {
+            transform: translateY(-5px);
+            background: var(--white);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        }
+
+        /* أزرار الروابط النهائية (المستوى الثالث) */
+        .resource-link {
+            display: flex; align-items: center; justify-content: center;
+            background: var(--white);
+            color: var(--text-dark);
+            text-decoration: none;
+            padding: 20px;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .resource-link span.icon { font-size: 2rem; margin-left: 10px; }
+
+        .resource-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .resource-link.disabled {
+            background: #E0E0E0;
+            color: #9E9E9E;
+            cursor: not-allowed;
+            pointer-events: none;
+            border-color: transparent !important;
+            box-shadow: none;
+        }
+
+        /* أزرار العودة */
+        .nav-controls {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            background: var(--white);
+            color: var(--primary-blue);
+            border: 2px solid var(--primary-blue);
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Cairo', sans-serif;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .back-btn:hover {
+            background: var(--primary-blue);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="dynamic-bg"></div>
+    <div id="bg-overlay"></div>
+
+    <header>
+        <div class="header-box">
+            <h1>Muna-Fizia | بوابة منى-فيزيا للعلوم</h1>
+            <h3>منصة المعلمة منى مصطفى - كناعنه</h3>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <div id="view-home" class="view-section active">
+            <div class="welcome-text">
+                <h2>مرحباً بكم في فضاء «منى-فيزيا».. حيث تُلهمكم ومضة، وتوقد شَغَفكم شرارة، وتنبض عقولكم بالحياة.</h2>
+                <p>منصتكم التفاعلية التي تُحوّل لغة العلوم المعقدة إلى رحلة استكشاف ممتعة لا تُنسى.</p>
+            </div>
+
+            <div class="grid-3">
+                <button class="main-btn btn-physics" onclick="openSubject('physics')">
+                    <span>⚡</span> ومضة فيزيائية
+                </button>
+                <button class="main-btn btn-chemistry" onclick="openSubject('chemistry')">
+                    <span>🧪</span> شرارة كيميائية
+                </button>
+                <button class="main-btn btn-biology" onclick="openSubject('biology')">
+                    <span>🌿</span> نبضة بيولوجية
+                </button>
+            </div>
+        </div>
+
+        <div id="view-subject" class="view-section">
+            <div class="nav-controls">
+                <button class="back-btn" onclick="goHome()">🏠 العودة للرئيسية</button>
+            </div>
+            <h2 id="subject-title" class="section-title"></h2>
+            <div class="grid-auto" id="units-container"></div>
+        </div>
+
+        <div id="view-unit" class="view-section">
+            <div class="nav-controls">
+                <button class="back-btn" onclick="goBackToSubject()">↩ العودة للوحدات</button>
+            </div>
+            <h2 id="unit-title" class="section-title"></h2>
+            <div class="grid-auto" id="resources-container"></div>
+        </div>
+
+    </main>
+
+    <script>
+        // خريطة البيانات الكاملة والآمنة
+        const DB = {
+            "physics": {
+                title: "ومضة فيزيائية",
+                bg: "neotn.jpeg", // صورة نيوتن
+                themeColor: "var(--primary-blue)",
+                units: {
+                    "الطاقة": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1oYFwceTa5TpT3RM0020ldI0mLbydXCrd?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1ft68poYJAXAd7xCTGmjw3klm-GNdZV8b?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1fz_AhBaUkBTg-FV7ksZZn7_EVkA5Pk-Z?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1UIx2SbpR3Tvsa_zJGlhrXnPQFFbXFDKN?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/10VlpuEkLP-avkF2Eryhlabc62tbedV3w?usp=drive_link"
+                    },
+                    "الحركة": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1k-Nof7zjVxi5e-qDcED81iAAeg1tryZ-?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1LFGUHxyP823Xfc2RQLURlr9M3vOxMgnX?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1T5oouHBMhmh5CRrYOSb1-xAJV_n8G3O1?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1YJ2AtrC0EB0uRWysLs-N_sGDmdpCmtku?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1DWSwKLQx--Tx6ZAKBDw_2_uBoZ4ZqAO1?usp=drive_link"
+                    },
+                    "مقادير فيزيائية": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1WFSdwECVoh5-ZjG01zbFm2TlVj1TLUpx?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1jfetAfJNoB_yX74J--bPGwltJrmWc3MG?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1zaPR-ELrb74dlomTXBMagTHh0_q0JOpI?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1mBCtXeb6VotIsEcQb5CMy7bQXqf5eGDZ?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1LBGwpo9yzynrMQJMMb1pHFIxC1vY_RPf?usp=drive_link"
+                    },
+                    "الكهرباء والمغناطيسية": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1nCTsDfuQIRjjwYzIlGomhYyt5VzjEbZL?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1pIYM8BBY9JOVFUP8kZraLhHBXmA4iU2-?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/14KMd_W_gVzqKZ08GLAEMF6kxiRhHA7ep?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/19iH4nkh_pK4HsL6reYq0WwO2y2Xjz0Bf?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/19qeyYHpwb9xJDVtJPbZtBccAu6T7yN0i?usp=drive_link"
+                    },
+                    "القوى": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1V72gcntj5D5tQQ_hf6TUEy1IWKQKTPxR?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1iGnBgqXaydT4rmAubKw87d6UAZzLoCxU?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1SpMxBNSa0kbRQxLlPMxPjZo1dw9vs8VI?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1-h1kKV0OJ9FVS8cg1qlWwymiGK9Xxxdu?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1haFjc0fQiRgPQEN4H0sLhuIm-ep-r9_7?usp=drive_link"
+                    }
+                }
+            },
+            "chemistry": {
+                title: "شرارة كيميائية",
+                bg: "ain.jpeg", // صورة أينشتاين
+                themeColor: "var(--primary-yellow)",
+                units: {
+                    "التفاعلات الكيميائية": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1Sb2Dao_X0E3Xo5A7cmHOSz1AEcfHdgKD?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1dTBGpeyQ_OP8o08MdREqQIgADZGLwUfS?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1y08mtcrLyDslWCrB3l6QqSuAMqQTkw87?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1c_jPmN4tMRmJAYAqs2yDQzduTsC03dVW?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1pzGahqXC4Ubo9PNrVN8w8MfmN0dBpGaL?usp=drive_link"
+                    },
+                    "الجدول الدوري": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1xT6ekSqIYRQ8vV5U-twnVO1VUaxgebER?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/12x-itdYyJbD0VvM330EkQ0RvNxkr0mz5?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1oaKxqOEWUOqZxuIyek-rbzdyXlrd_oxJ?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1HTPfpRIeXHechPrKXa0g-Jkr_lFJLUyV?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1FwiAgysflPrjhkPjj_Z4tKsy9bKJo2qO?usp=drive_link"
+                    },
+                    "المركبات": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1c5CZsJp9Jl2E1kQt1kz5qpIqrfe_qHYz?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1OKh-bwmhfgGd10KERtP9kqWjzfTloygT?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1xadlkhFT3JgK82JbejZVuaYUEPL-X_xZ?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1pt4eR-c_RbMyQBf4ojBQ2rkZZ-gwZZDJ?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1sPIfFJCzN5RfUHW7hRANga_n9gmk6iMC?usp=drive_link"
+                    },
+                    "صفات المواد": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1vHsD2tSDw54TFXY6ubnvaLbxbuNCm6CN?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1uiNDpPbJMKXGfWCWfzjFF4qPaq7SF_el?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/16sO_5OWCn5g-DqecaZwOtAcExXIDB7FL?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/11KmFQdCBvuTJuxpJg9B87w3uhyP5jQoU?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/10to78ypfU-9av0cCoJ5p-sJAdA4t1fsq?usp=drive_link"
+                    },
+                    "المبنى الجسيمي للمادة": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/106VyRtCCSCN65-6hb4k_4iUNY9koM4Ga?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/17EWkA9efC3oRClFU9nFCxGYJ7MjqTfhI?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1Fxnv6V2xR2PtPe4_eBWlKNhKk7oTxNQs?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1PF5pZlQuyJoBzFcF3UZokJziYJjGBCZZ?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1mN5Z5JKyvxHN4mfnPWx7XVwQmlTJK5u7?usp=drive_link"
+                    }
+                }
+            },
+            "biology": {
+                title: "نبضة بيولوجية",
+                bg: "hok.jpeg", // صورة هوك
+                themeColor: "var(--primary-green)",
+                units: {
+                    "الخلية": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1tJK4vC3iz8SvjCgCfnxEYhrD_2JB-aCj?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1XezRg18OdVd-Y9YzrPK4QQswBJ5lmuNs?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1XGjcybW2FDKV7IuTgHoplaopRnTQM_u0?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1Yhtkq3m1mMHTia2hvgEe9RS4C2qVtXo8?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1KSQls0SPPTK-6jI1KjhAS2uIz3UrkI0W?usp=drive_link"
+                    },
+                    "المنظومات البيئية": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/16NDQ6OamqwNo9XK95Qf9ZdXihqAC5gSP?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/16CpIEq4kIePx8kFLJSqXXepCZsCcmLQY?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1K79md4CJfDnxWJIgpWYTx4gQhBTGm3sU?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1QRKGgZQ6PGbnRcen_si-I7zQbRYS_fB2?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/154kUXR0v4hxlj0jsHvVp6E5r8_TOZM-n?usp=drive_link"
+                    },
+                    "جسم الانسان": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1fikwWmnHUzLEF5IKR2aGJ1TR0MUQGcED?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/11ZxENSTu3PEAErJ1WQWhsbV1dP8fgRGi?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1d5u8OsPhi3pyIrWBHO5OZl7L20xE0mgq?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1bVgFI8-29sffdKbGVdYLZ1zr49xoQObK?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1VZGCHq9BDxx-JWbuZb1dfrXPDJEd3BLE?usp=drive_link"
+                    },
+                    "ماء الحياة": {
+                        "فيديوهات": "https://drive.google.com/drive/folders/1SOu1bhpyJC13nCnRSokAmyKgrwPiCrXt?usp=drive_link",
+                        "صور وبوسترات": "https://drive.google.com/drive/folders/1IQlVjG8SbG8hqgUlCC8QTGnv_tHQ4lZd?usp=drive_link",
+                        "أوراق عمل وامتحانات": "https://drive.google.com/drive/folders/1Zbk4wYgsVe8wBZp64WUdX8wIady1FnUu?usp=drive_link",
+                        "فعاليات ومختبرات": "https://drive.google.com/drive/folders/1xF0uUUDnWKW5uYPrBiIk1HVUz7csoamM?usp=drive_link",
+                        "مواد وعارضات": "https://drive.google.com/drive/folders/1GV64wA8P9k0Bzjh9qA43w6iYUEwoZtX5?usp=drive_link"
+                    }
+                }
+            }
+        };
+
+        const resourceIcons = {
+            "مواد وعارضات": "📑",
+            "فيديوهات": "▶️",
+            "صور وبوسترات": "🖼️",
+            "أوراق عمل وامتحانات": "📝",
+            "فعاليات ومختبرات": "🧪"
+        };
+
+        let activeSubject = ""; // لتخزين الموضوع الحالي للعودة إليه
+
+        // دالة تبديل الشاشات الأساسية
+        function switchView(viewId) {
+            document.querySelectorAll('.view-section').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // العودة للصفحة الرئيسية
+        function goHome() {
+            document.getElementById('dynamic-bg').style.opacity = '0';
+            document.getElementById('bg-overlay').style.opacity = '0';
+            switchView('view-home');
+        }
+
+        // المستوى الثاني: فتح الموضوع وعرض بطاقات الوحدات فقط
+        function openSubject(subjectKey) {
+            activeSubject = subjectKey;
+            const data = DB[subjectKey];
+
+            // تعيين الخلفية الفاتحة المخصصة
+            const bgEl = document.getElementById('dynamic-bg');
+            bgEl.style.backgroundImage = `url('${data.bg}')`;
+            bgEl.style.opacity = '1';
+            document.getElementById('bg-overlay').style.opacity = '1';
+
+            // تحديث العنوان
+            document.getElementById('subject-title').innerText = data.title;
+            
+            // بناء بطاقات الوحدات الرئيسية
+            const container = document.getElementById('units-container');
+            container.innerHTML = '';
+            
+            for (let unitName in data.units) {
+                const card = document.createElement('div');
+                card.className = 'unit-card';
+                card.innerText = unitName;
+                card.style.borderBottomColor = data.themeColor; // لمسة لونية خفيفة
+                // عند الضغط على الوحدة، ننتقل للمستوى الثالث
+                card.onclick = () => openUnit(unitName, data.units[unitName], data.themeColor);
+                container.appendChild(card);
+            }
+
+            switchView('view-subject');
+        }
+
+        // المستوى الثالث: فتح الوحدة وعرض الأزرار الخمسة فقط
+        function openUnit(unitName, resourcesLinks, themeColor) {
+            document.getElementById('unit-title').innerText = unitName;
+            
+            const container = document.getElementById('resources-container');
+            container.innerHTML = '';
+
+            // بناء الروابط التشعبية الآمنة
+            for (let resourceName in resourceIcons) {
+                const linkUrl = resourcesLinks[resourceName];
+                const aTag = document.createElement('a');
+                
+                aTag.className = 'resource-link';
+                aTag.innerHTML = `<span class="icon">${resourceIcons[resourceName]}</span> <span>${resourceName}</span>`;
+
+                if (linkUrl && linkUrl.trim() !== "") {
+                    // رابط سليم يفتح في نافذة جديدة
+                    aTag.href = linkUrl;
+                    aTag.target = "_blank";
+                    aTag.rel = "noopener noreferrer";
+                    aTag.style.borderBottomColor = themeColor;
+                } else {
+                    // حماية: إذا لم يتوفر رابط، يتم التعطيل
+                    aTag.href = "#";
+                    aTag.classList.add("disabled");
+                }
+
+                container.appendChild(aTag);
+            }
+
+            switchView('view-unit');
+        }
+
+        // دالة زر العودة من الوحدة إلى قائمة الوحدات
+        function goBackToSubject() {
+            openSubject(activeSubject);
+        }
+    </script>
+</body>
+</html>
